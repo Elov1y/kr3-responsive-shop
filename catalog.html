@@ -33,354 +33,295 @@
     </ul>
 </nav>
 
-    <main id="main-content" tabindex="-1" class="container my-5">
-        <nav aria-label="Хлебные крошки">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item">
-                    <a href="index.html">Главная</a>
-                </li>
+<main id="main-content" tabindex="-1" class="container my-5">
+    <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="index.html">Главная</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                Каталог
+            </li>
+        </ol>
+    </nav>
 
-                <li class="breadcrumb-item active" aria-current="page">
-                    Каталог
-                </li>
-            </ol>
-        </nav>
+    <h1 class="h2 mb-4">Каталог комплектующих</h1>
 
-        <h1 class="h2 mb-4">Каталог комплектующих</h1>
+    <div class="catalog-layout">
+        <aside class="catalog-filters" aria-labelledby="filtersTitle">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-4" id="filtersTitle">Фильтры</h2>
 
-        <div class="row g-4">
-            <aside class="col-12 col-lg-3" aria-labelledby="filtersTitle">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h2 class="h4 mb-4" id="filtersTitle">
-                            Фильтры
-                        </h2>
+                    <form id="filtersForm">
+                        <fieldset class="border rounded p-3 mb-3">
+                            <legend class="float-none w-auto fs-6 px-2">
+                                Категория
+                            </legend>
 
-                        <form id="filtersForm">
-                            <fieldset class="border rounded p-3 mb-3">
-                                <legend class="float-none w-auto fs-6 px-2">
-                                    Категория
-                                </legend>
-
-                                <div class="form-check mb-2">
-                                    <input
-                                        class="form-check-input"
-                                        id="filter-all"
-                                        name="category"
-                                        type="checkbox"
-                                        value="all"
-                                        checked
-                                    >
-
-                                    <label class="form-check-label" for="filter-all">
-                                        Все товары
-                                    </label>
-                                </div>
-
-                                <div class="form-check mb-2">
-                                    <input
-                                        class="form-check-input"
-                                        id="filter-popular"
-                                        name="category"
-                                        type="checkbox"
-                                        value="popular"
-                                    >
-
-                                    <label
-                                        class="form-check-label"
-                                        for="filter-popular"
-                                    >
-                                        Популярные
-                                    </label>
-                                </div>
-
-                                <div class="form-check">
-                                    <input
-                                        class="form-check-input"
-                                        id="filter-new"
-                                        name="category"
-                                        type="checkbox"
-                                        value="new"
-                                    >
-
-                                    <label class="form-check-label" for="filter-new">
-                                        Новинки
-                                    </label>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="border rounded p-3 mb-3">
-                                <legend class="float-none w-auto fs-6 px-2">
-                                    Цена
-                                </legend>
-
-                                <div class="mb-3">
-                                    <label class="form-label" for="price-from">
-                                        От
-                                    </label>
-
-                                    <input
-                                        class="form-control"
-                                        id="price-from"
-                                        name="price-from"
-                                        type="number"
-                                        min="0"
-                                        step="1"
-                                        placeholder="0"
-                                    >
-                                </div>
-
-                                <div>
-                                    <label class="form-label" for="price-to">
-                                        До
-                                    </label>
-
-                                    <input
-                                        class="form-control"
-                                        id="price-to"
-                                        name="price-to"
-                                        type="number"
-                                        min="0"
-                                        step="1"
-                                        placeholder="60000"
-                                    >
-                                </div>
-                            </fieldset>
-
-                            <div
-                                class="alert alert-danger"
-                                id="filterError"
-                                role="alert"
-                                hidden
-                            >
-                                Цена «От» не должна быть больше цены «До».
-                            </div>
-
-                            <div class="d-grid gap-2">
-                                <button class="btn btn-pink" type="submit">
-                                    Применить
-                                </button>
-
-                                <button
-                                    class="btn btn-outline-secondary"
-                                    type="reset"
+                            <div class="form-check mb-2">
+                                <input
+                                    class="form-check-input"
+                                    id="filter-all"
+                                    name="category"
+                                    type="checkbox"
+                                    value="all"
+                                    checked
                                 >
-                                    Сбросить
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </aside>
-
-            <section class="col-12 col-lg-9" aria-labelledby="productsTitle">
-                <h2 class="h4 mb-3" id="productsTitle">
-                    Список товаров
-                </h2>
-
-                <p class="text-muted" id="productsCount" aria-live="polite">
-                    Найдено товаров: 3
-                </p>
-
-                <div class="row g-4">
-                    <div
-                        class="col-12 col-md-6 col-xl-4"
-                        data-product-card
-                        data-price="24900"
-                        data-categories="new"
-                    >
-                        <article class="card h-100 shadow-sm">
-                            <div class="bg-light border-bottom p-4 text-center">
-                                <p class="h4 mb-1">ORION X8</p>
-                                <p class="text-muted mb-0">Процессор</p>
+                                <label class="form-check-label" for="filter-all">
+                                    Все товары
+                                </label>
                             </div>
 
-                            <div class="card-body d-flex flex-column">
-                                <div class="mb-3">
-                                    <span class="badge bg-success">
-                                        Новинка
-                                    </span>
-                                </div>
-
-                                <h3 class="card-title h5">
-                                    Процессор Orion X8
-                                </h3>
-
-                                <p class="card-text text-muted">
-                                    8 ядер, 16 потоков и частота до 5,2 ГГц.
-                                    Модель для игровой или рабочей сборки.
-                                </p>
-
-                                <p class="fw-bold fs-5 mt-auto">
-                                    24 900 руб.
-                                </p>
-
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a class="btn btn-pink" href="product.html">
-                                        Подробнее
-                                    </a>
-
-                                    <button
-                                        class="btn btn-pink"
-                                        type="button"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#orderModal"
-                                    >
-                                        Проверка заявки
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div
-                        class="col-12 col-md-6 col-xl-4"
-                        data-product-card
-                        data-price="54900"
-                        data-categories="popular"
-                    >
-                        <article class="card h-100 shadow-sm">
-                            <div class="bg-light border-bottom p-4 text-center">
-                                <p class="h4 mb-1">ABDULA G16 PRO</p>
-                                <p class="text-muted mb-0">Видеокарта</p>
+                            <div class="form-check mb-2">
+                                <input
+                                    class="form-check-input"
+                                    id="filter-popular"
+                                    name="category"
+                                    type="checkbox"
+                                    value="popular"
+                                >
+                                <label class="form-check-label" for="filter-popular">
+                                    Популярные
+                                </label>
                             </div>
 
-                            <div class="card-body d-flex flex-column">
-                                <div class="mb-3">
-                                    <span class="badge bg-warning text-white">
-                                        Хит
-                                    </span>
-                                </div>
-
-                                <h3 class="card-title h5">
-                                    Видеокарта Abdula G16 Pro
-                                </h3>
-
-                                <p class="card-text text-muted">
-                                    16 ГБ видеопамяти и охлаждение с тремя
-                                    вентиляторами для игровых сборок.
-                                </p>
-
-                                <p class="fw-bold fs-5 mt-auto">
-                                    54 900 руб.
-                                </p>
-
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a
-                                        class="btn btn-pink"
-                                        href="product-abdula.html"
-                                    >
-                                        Подробнее
-                                    </a>
-
-                                    <button
-                                        class="btn btn-pink"
-                                        type="button"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#orderModal"
-                                    >
-                                        Проверка заявки
-                                    </button>
-                                </div>
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    id="filter-new"
+                                    name="category"
+                                    type="checkbox"
+                                    value="new"
+                                >
+                                <label class="form-check-label" for="filter-new">
+                                    Новинки
+                                </label>
                             </div>
-                        </article>
-                    </div>
+                        </fieldset>
 
-                    <div
-                        class="col-12 col-md-6 col-xl-4"
-                        data-product-card
-                        data-price="9900"
-                        data-categories="discount"
-                    >
-                        <article class="card h-100 shadow-sm">
-                            <div class="bg-light border-bottom p-4 text-center">
-                                <p class="h4 mb-1">
-                                    LUCHICK 6 CLASSIC EDITION
-                                </p>
-                                <p class="text-muted mb-0">Оперативная память</p>
+                        <fieldset class="border rounded p-3 mb-3">
+                            <legend class="float-none w-auto fs-6 px-2">
+                                Цена
+                            </legend>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="price-from">
+                                    От
+                                </label>
+                                <input
+                                    class="form-control"
+                                    id="price-from"
+                                    name="price-from"
+                                    type="number"
+                                    min="0"
+                                    step="1"
+                                    placeholder="0"
+                                >
                             </div>
 
-                            <div class="card-body d-flex flex-column">
-                                <div class="mb-3">
-                                    <span class="badge bg-danger">
-                                        Скидка
-                                    </span>
-                                </div>
-
-                                <h3 class="card-title h5">
-                                    Память Luchick 6 Classic Edition
-                                </h3>
-
-                                <p class="card-text text-muted">
-                                    Два модуля по 16 ГБ с частотой 6000 МГц.
-                                    Общий объём комплекта — 32 ГБ.
-                                </p>
-
-                                <p class="fw-bold fs-5 mt-auto">
-                                    9 900 руб.
-                                </p>
-
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a
-                                        class="btn btn-pink"
-                                        href="product-luchick.html"
-                                    >
-                                        Подробнее
-                                    </a>
-
-                                    <button
-                                        class="btn btn-pink"
-                                        type="button"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#orderModal"
-                                    >
-                                        Проверка заявки
-                                    </button>
-                                </div>
+                            <div>
+                                <label class="form-label" for="price-to">
+                                    До
+                                </label>
+                                <input
+                                    class="form-control"
+                                    id="price-to"
+                                    name="price-to"
+                                    type="number"
+                                    min="0"
+                                    step="1"
+                                    placeholder="60000"
+                                >
                             </div>
-                        </article>
-                    </div>
-                </div>
+                        </fieldset>
 
-                <div
-                    class="alert alert-info mt-3"
-                    id="emptyResults"
-                    role="status"
-                    hidden
-                >
-                    По выбранным параметрам товары не найдены.
-                    Измени фильтры или нажми «Сбросить».
-                </div>
-            </section>
-        </div>
-    </main>
+                        <div
+                            class="alert alert-danger"
+                            id="filterError"
+                            role="alert"
+                            hidden
+                        >
+                            Цена «От» не должна быть больше цены «До».
+                        </div>
 
-    <footer class="bg-dark text-white py-4 mt-5">
-        <div class="container">
-            <div class="row align-items-center g-3">
-                <div class="col-12 col-md-8">
-                    <p class="mb-0">
-                        &copy; 2026 Scoofyy PC. Учебный проект.
-                    </p>
-                    <p class="small mb-0 text-white-50">
-                        Все товары, характеристики и цены вымышлены.
-                    </p>
-                </div>
-
-                <div class="col-12 col-md-4 text-md-end">
-                    <a
-                        class="text-white text-decoration-none me-3"
-                        href="catalog.html"
-                    >
-                        Каталог
-                    </a>
-                    <a class="text-white text-decoration-none" href="order.html">
-                        Заявка
-                    </a>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-pink" type="submit">
+                                Применить
+                            </button>
+                            <button class="btn btn-outline-secondary" type="reset">
+                                Сбросить
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
+        </aside>
+
+        <section class="catalog-results" aria-labelledby="productsTitle">
+            <h2 class="h4 mb-3" id="productsTitle">Список товаров</h2>
+
+            <p class="text-muted" id="productsCount" aria-live="polite">
+                Найдено товаров: 3
+            </p>
+
+            <div class="catalog-products">
+                <div data-product-card data-price="24900" data-categories="new">
+                    <article class="card h-100 shadow-sm">
+                        <div class="bg-light border-bottom p-4 text-center">
+                            <p class="h4 mb-1">ORION X8</p>
+                            <p class="text-muted mb-0">Процессор</p>
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-3">
+                                <span class="badge bg-success">Новинка</span>
+                            </div>
+
+                            <h3 class="card-title h5">Процессор Orion X8</h3>
+
+                            <p class="card-text text-muted">
+                                8 ядер, 16 потоков и частота до 5,2 ГГц.
+                                Модель для игровой или рабочей сборки.
+                            </p>
+
+                            <p class="fw-bold fs-5 mt-auto">24 900 руб.</p>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-pink" href="product.html">
+                                    Подробнее
+                                </a>
+                                <button
+                                    class="btn btn-pink"
+                                    type="button"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#orderModal"
+                                >
+                                    Проверка заявки
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div data-product-card data-price="54900" data-categories="popular">
+                    <article class="card h-100 shadow-sm">
+                        <div class="bg-light border-bottom p-4 text-center">
+                            <p class="h4 mb-1">ABDULA G16 PRO</p>
+                            <p class="text-muted mb-0">Видеокарта</p>
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-3">
+                                <span class="badge bg-warning text-white">Хит</span>
+                            </div>
+
+                            <h3 class="card-title h5">Видеокарта Abdula G16 Pro</h3>
+
+                            <p class="card-text text-muted">
+                                16 ГБ видеопамяти и охлаждение с тремя
+                                вентиляторами для игровых сборок.
+                            </p>
+
+                            <p class="fw-bold fs-5 mt-auto">54 900 руб.</p>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-pink" href="product-abdula.html">
+                                    Подробнее
+                                </a>
+                                <button
+                                    class="btn btn-pink"
+                                    type="button"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#orderModal"
+                                >
+                                    Проверка заявки
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div data-product-card data-price="9900" data-categories="discount">
+                    <article class="card h-100 shadow-sm">
+                        <div class="bg-light border-bottom p-4 text-center">
+                            <p class="h4 mb-1">LUCHICK 6 CLASSIC EDITION</p>
+                            <p class="text-muted mb-0">Оперативная память</p>
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-3">
+                                <span class="badge bg-danger">Скидка</span>
+                            </div>
+
+                            <h3 class="card-title h5">
+                                Память Luchick 6 Classic Edition
+                            </h3>
+
+                            <p class="card-text text-muted">
+                                Два модуля по 16 ГБ с частотой 6000 МГц.
+                                Общий объём комплекта — 32 ГБ.
+                            </p>
+
+                            <p class="fw-bold fs-5 mt-auto">9 900 руб.</p>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-pink" href="product-luchick.html">
+                                    Подробнее
+                                </a>
+                                <button
+                                    class="btn btn-pink"
+                                    type="button"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#orderModal"
+                                >
+                                    Проверка заявки
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div
+                class="alert alert-info mt-3"
+                id="emptyResults"
+                role="status"
+                hidden
+            >
+                По выбранным параметрам товары не найдены.
+                Измени фильтры или нажми «Сбросить».
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-12 col-md-8">
+                <p class="mb-0">
+                    &copy; 2026 Scoofyy PC. Учебный проект.
+                </p>
+                <p class="small mb-0 text-white-50">
+                    Все товары, характеристики и цены вымышлены.
+                </p>
+            </div>
+
+            <div class="col-12 col-md-4 text-md-end">
+                <a
+                    class="text-white text-decoration-none me-3"
+                    href="catalog.html"
+                >
+                    Каталог
+                </a>
+                <a class="text-white text-decoration-none" href="order.html">
+                    Заявка
+                </a>
+            </div>
         </div>
-    </footer>
+    </div>
+</footer>
 
     <div
         class="modal fade"
