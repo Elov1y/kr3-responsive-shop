@@ -35,10 +35,6 @@
     list-style: none;
 }
 
-.site-nav__list > li:last-child {
-    grid-column: 1 / -1;
-}
-
 .site-nav a {
     display: flex;
     align-items: center;
